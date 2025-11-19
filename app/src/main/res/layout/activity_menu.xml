@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="30dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Menu"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <Button
+            android:id="@+id/button_gestion_alumnos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gestión de Alumnos" />
+
+        <Button
+            android:id="@+id/button_gestion_profesores"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gestión de Profesores"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/button_control_materias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Control de Materias"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/button_calendario_escolar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calendario Escolar"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/button_horarios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Horarios"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/button_eventos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Eventos"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>
