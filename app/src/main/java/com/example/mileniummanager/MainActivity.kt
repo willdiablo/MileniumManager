@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         buttonGestionProfesores.setOnClickListener {
             startActivity(profesoresIntent)
         }
-
+git
         val calendarioIntent = Intent(this, CalendarioActivity::class.java)
         buttonCalendarioEscolar.setOnClickListener {
             startActivity(calendarioIntent)
