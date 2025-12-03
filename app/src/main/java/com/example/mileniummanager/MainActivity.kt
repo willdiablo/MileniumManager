@@ -27,6 +27,11 @@ class MainActivity : AppCompatActivity() {
             startActivity(profesoresIntent)
         }
 
+        val materiasIntent = Intent(this, MateriasActivity::class.java)
+        buttonControlMaterias.setOnClickListener {
+            startActivity(materiasIntent)
+        }
+
         val calendarioIntent = Intent(this, CalendarioActivity::class.java)
         buttonCalendarioEscolar.setOnClickListener {
             startActivity(calendarioIntent)
@@ -37,14 +42,9 @@ class MainActivity : AppCompatActivity() {
             startActivity(horariosIntent)
         }
 
-        val blankIntent = Intent(this, BlankActivity::class.java)
-
-        buttonControlMaterias.setOnClickListener {
-            startActivity(blankIntent)
-        }
-
+        val eventosIntent = Intent(this, EventosActivity::class.java)
         buttonEventos.setOnClickListener {
-            startActivity(blankIntent)
+            startActivity(eventosIntent)
         }
     }
 }

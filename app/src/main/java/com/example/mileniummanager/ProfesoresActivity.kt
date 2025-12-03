@@ -2,8 +2,10 @@ package com.example.mileniummanager
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import android.widget.TextView
 
 data class Profesor(val nombreCompleto: String, val materia: String, val dias: String)
@@ -11,6 +13,7 @@ data class Profesor(val nombreCompleto: String, val materia: String, val dias: S
 class ProfesoresActivity : AppCompatActivity() {
 
     private val listaProfesores = listOf(
+        Profesor("Selecciona un profesor", "", ""), // Opción por defecto
         Profesor("Alexi Salgado Paz", "Seguridad informática", "martes, jueves y viernes"),
         Profesor("Teresa Lopez Reyes", "Interfaces hombre-maquina", "miércoles y jueves"),
         Profesor("Laura Castillo Lopez", "Ingeniería de software", "martes y jueves"),
@@ -22,22 +25,29 @@ class ProfesoresActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profesores)
 
-        val editTextNombre = findViewById<EditText>(R.id.editText_nombre_profesor)
-        val buttonBuscar = findViewById<Button>(R.id.button_buscar_profesor)
+        val spinnerProfesores = findViewById<Spinner>(R.id.spinner_profesores)
         val textViewResultado = findViewById<TextView>(R.id.textView_resultado_profesor)
 
-        buttonBuscar.setOnClickListener {
-            val nombreBuscado = editTextNombre.text.toString().trim()
-            if (nombreBuscado.isNotEmpty()) {
-                val profesorEncontrado = listaProfesores.find { it.nombreCompleto.split(" ").first().equals(nombreBuscado, ignoreCase = true) }
+        // Crear lista solo con los nombres para el Spinner
+        val nombresProfesores = listaProfesores.map { it.nombreCompleto }
 
-                if (profesorEncontrado != null) {
-                    textViewResultado.text = "Nombre: ${profesorEncontrado.nombreCompleto}\nMateria: ${profesorEncontrado.materia}\nDías: ${profesorEncontrado.dias}"
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, nombresProfesores)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerProfesores.adapter = adapter
+
+        spinnerProfesores.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                // Si es la opción por defecto (posición 0), borramos el texto
+                if (position == 0) {
+                    textViewResultado.text = ""
                 } else {
-                    textViewResultado.text = "No se encontró ningún profesor con ese nombre."
+                    val profesor = listaProfesores[position]
+                    textViewResultado.text = "Materia: ${profesor.materia}\nDías: ${profesor.dias}"
                 }
-            } else {
-                textViewResultado.text = "Por favor, ingresa un nombre para buscar."
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {
+                // No hacer nada
             }
         }
     }

@@ -16,21 +16,19 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="24dp"/>
 
-    <EditText
-        android:id="@+id/editText_nombre_profesor"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Ingresa el primer nombre del profesor"
-        android:inputType="textPersonName"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/button_buscar_profesor"
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Buscar"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="24dp"/>
+        android:text="Selecciona un profesor:"
+        android:textSize="16sp"
+        android:layout_marginBottom="8dp"/>
+
+    <Spinner
+        android:id="@+id/spinner_profesores"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:minHeight="48dp"/>
 
     <TextView
         android:id="@+id/textView_resultado_profesor"
