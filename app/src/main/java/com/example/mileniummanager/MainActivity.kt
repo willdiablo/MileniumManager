@@ -4,7 +4,10 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
-
+// @Author : willdiablo
+//  @Description : me quedo bien chido mi proyecto apoco no jijiji
+// para control escolar y mejor manejo de datos
+// (//_0)
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
